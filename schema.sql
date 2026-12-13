@@ -3,3 +3,5 @@ CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,admin_id INTEGER
 CREATE TABLE IF NOT EXISTS projects(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,video_url TEXT NOT NULL DEFAULT '',thumbnail_url TEXT NOT NULL DEFAULT '',description TEXT NOT NULL DEFAULT '',published INTEGER NOT NULL DEFAULT 0,sort_order INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_projects_public ON projects(published,sort_order);
 CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
+CREATE TABLE IF NOT EXISTS project_media(id INTEGER PRIMARY KEY AUTOINCREMENT,project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,media_type TEXT NOT NULL CHECK(media_type IN ('video','image')),url TEXT NOT NULL,sort_order INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS idx_project_media_order ON project_media(project_id,sort_order,id);
